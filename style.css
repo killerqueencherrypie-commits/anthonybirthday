@@ -278,13 +278,13 @@ h1 em {
 }
 
 .princess-sprite .dress {
-  position:absolute;
-  top:30px;
-  left:0;
-  width:36px;
-  height:42px;
-  background:repeating-linear-gradient(135deg,#314f70 0 5px,#d4b38f 5px 10px);
-  clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 36px;
+  height: 27px;
+  background: linear-gradient(135deg, #DCC6F5, #A982D5);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
 }
 
 .primary {
