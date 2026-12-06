@@ -1,72 +1,148 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anthony: The Rescue Quest — Level 26</title>
+  <title>Anthony.exe — Level 26</title>
   <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
+
     <header class="topbar">
       <div class="brand">ANTHONY<span>.EXE</span></div>
       <div class="top-note">A VERY SPECIAL LEVEL 26 QUEST</div>
     </header>
 
-    <section id="intro" class="intro panel">
+    <section id="intro" class="intro">
       <div class="intro-copy">
         <p class="eyebrow">PLAYER ONE · ANTHONY</p>
         <h1>THE RESCUE<br><span>QUEST</span></h1>
         <p class="intro-sub">LEVEL 26: THE GIRL IN THE CASTLE</p>
-        <p class="intro-description">Six worlds. Six challenges. One very important person waiting at the end.</p>
-        <button id="startBtn" class="primary-btn">START THE QUEST <span>→</span></button>
-        <p class="controls-note">MOVE: ← → or A / D &nbsp; · &nbsp; JUMP: SPACE<br>SPACE near a star or gate to interact</p>
+        <p class="intro-description">
+          Six worlds. Six challenges. One very important person
+          waiting for you at the end.
+        </p>
+
+        <button id="startBtn" class="start-btn" type="button">
+          <span class="start-icon">▶</span>
+          <span>START THE QUEST</span>
+          <span class="start-arrow">→</span>
+        </button>
+
+        <p class="controls-note">
+          MOVE: ← → OR A / D<br>
+          JUMP: SPACE<br>
+          COLLECT / CONTINUE / NEXT WORLD: SPACE
+        </p>
       </div>
-      <div class="intro-art" aria-hidden="true">
-        <div class="moon"></div><div class="intro-castle"><i></i><i></i><i></i></div>
-        <div class="intro-hero"><b></b><i></i><span></span></div>
-        <div class="pixel-heart">♥</div>
+
+      <div class="intro-art">
+        <div class="moon"></div>
+        <div class="stars-decoration">✦　 ·　 ✧　 ·　 ✦</div>
+        <div class="intro-castle">
+          <div class="castle-tower"></div>
+          <div class="castle-door"></div>
+          <div class="castle-window"></div>
+        </div>
+        <div class="intro-hero">
+          <div class="hero-hair"></div>
+          <div class="hero-face"></div>
+          <div class="hero-body">W</div>
+          <div class="hero-legs"></div>
+        </div>
+        <div class="floating-heart">♥</div>
+        <div class="art-caption">SOMEONE IS WAITING FOR YOU...</div>
       </div>
     </section>
 
     <section id="game" class="hidden">
       <div class="hud">
-        <div><small>WORLD</small><strong id="worldNum">01</strong></div>
-        <div class="world-info"><small id="worldEyebrow">WORLD 01 / 06</small><strong id="worldTitle">THE LOST FOREST</strong><span id="worldSub">Find your way through the forest.</span></div>
-        <div><small>SCORE</small><strong id="score">0000</strong></div>
-        <div><small>♥ LIVES</small><strong id="lives">3</strong></div>
-        <button id="pauseBtn" class="small-btn" aria-label="Pause">Ⅱ</button>
+        <div class="hud-block">
+          <small>WORLD</small>
+          <strong id="worldNum">01</strong>
+        </div>
+
+        <div class="world-info">
+          <small id="worldEyebrow">WORLD 01 / 06</small>
+          <strong id="worldTitle">THE LOST FOREST</strong>
+          <span id="worldSub">Find your way through the forest.</span>
+        </div>
+
+        <div class="hud-block">
+          <small>SCORE</small>
+          <strong id="score">0000</strong>
+        </div>
+
+        <div class="hud-block">
+          <small>♥ LIVES</small>
+          <strong id="lives">3</strong>
+        </div>
+
+        <button id="pauseBtn" class="small-btn" type="button">Ⅱ</button>
       </div>
-      <div class="progress-track"><div id="progressFill"></div></div>
-      <div class="mission-line"><span>MISSION</span><p id="mission">Reach the glowing gate and collect the stars.</p><b id="statusText">READY</b></div>
-      <div class="canvas-wrap"><canvas id="gameCanvas" width="960" height="480" aria-label="Platform game"></canvas></div>
+
+      <div class="progress-track">
+        <div id="progressFill"></div>
+      </div>
+
+      <div class="mission-line">
+        <span>MISSION</span>
+        <p id="mission">Collect the star and solve the clue.</p>
+        <b id="statusText">READY</b>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="480"></canvas>
+      </div>
+
       <div class="game-controls">
-        <div class="mobile-move"><button id="leftBtn" class="control-btn">←</button><button id="rightBtn" class="control-btn">→</button></div>
-        <div class="control-hint">MOVE <b>← →</b> &nbsp; JUMP / INTERACT <b>SPACE</b></div>
-        <button id="jumpBtn" class="space-btn">SPACE</button>
+        <div class="mobile-move">
+          <button id="leftBtn" class="control-btn" type="button">←</button>
+          <button id="rightBtn" class="control-btn" type="button">→</button>
+        </div>
+
+        <div class="control-hint">
+          MOVE <b>← →</b>
+        </div>
+
+        <button id="spaceBtn" class="space-btn" type="button">
+          SPACE
+          <span>JUMP / INTERACT</span>
+        </button>
       </div>
-      <div id="below" class="below-note">Find the glowing star, solve the challenge, then reach the gate.</div>
+
+      <p id="below" class="below-note">
+        Find the glowing star, answer the challenge, then reach the gate.
+      </p>
     </section>
 
-    <section id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section id="modal" class="modal hidden">
       <div class="modal-card">
+        <div class="modal-decoration">✦ ♥ ✦</div>
         <p id="modalEyebrow" class="eyebrow">A MESSAGE FOR YOU</p>
         <h2 id="modalTitle">WELCOME, ANTHONY</h2>
         <p id="modalBody" class="modal-body"></p>
         <div id="modalOptions" class="options"></div>
-        <button id="modalContinue" class="primary-btn">CONTINUE ♥</button>
-        <p class="modal-hint">You can also press SPACE</p>
+        <button id="modalContinue" class="continue-btn" type="button">
+          CONTINUE ♥
+        </button>
+        <p class="modal-hint">OR PRESS SPACE</p>
       </div>
     </section>
 
-    <section id="pauseModal" class="modal hidden" role="dialog" aria-modal="true">
+    <section id="pauseModal" class="modal hidden">
       <div class="modal-card compact">
-        <p class="eyebrow">TAKE YOUR TIME</p><h2>QUEST PAUSED</h2>
-        <button id="resumeBtn" class="primary-btn">BACK TO THE QUEST</button>
+        <p class="eyebrow">TAKE YOUR TIME</p>
+        <h2>QUEST PAUSED</h2>
+        <button id="resumeBtn" class="continue-btn" type="button">
+          BACK TO THE QUEST
+        </button>
       </div>
     </section>
+
     <footer>MADE WITH LOVE · ANTHONY + YOU ♥</footer>
   </main>
-  <script src="game.js"></script>
 </body>
 </html>
