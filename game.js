@@ -952,12 +952,22 @@
   $("jumpBtn").addEventListener("click",spaceAction);
   $("startBtn").addEventListener("click",start);
 
-  function pause() {
-    if(!state.started || state.finished) return;
+  function loop(t) {
+  if (!state.started) return;
 
-    $("pauseModal").classList.remove("hidden");
-    state.paused = true;
+  const dt = Math.min((t - last) / 16.67 || 1, 2);
+  last = t;
+  decorTime += dt * 0.035;
+
+  if (state.finished) {
+    drawFinalScene();
+  } else {
+    physics(dt);
+    if ($("modal").classList.contains("hidden")) draw();
   }
+
+  requestAnimationFrame(loop);
+}
 
   $("pauseBtn").addEventListener("click",pause);
 
