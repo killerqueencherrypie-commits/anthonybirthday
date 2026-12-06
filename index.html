@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthony: The Rescue Quest — Level 26</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="pixel-heart">♥</span> ANTHONY.EXE <small>THE RESCUE QUEST</small></div>
+      <div class="top-stats">
+        <span>WORLD <b id="worldNum">01</b>/06</span>
+        <span>♥ <b id="lives">3</b></span>
+        <span>★ <b id="score">0000</b></span>
+      </div>
+    </header>
+
+    <section class="intro panel" id="intro">
+      <p class="eyebrow">A BIRTHDAY ADVENTURE · DECEMBER 13</p>
+      <h1>ANTHONY:<br><em>THE RESCUE QUEST</em></h1>
+      <p class="intro-copy">A strange kingdom, six worlds, a few impossible puzzles… and someone waiting for you at the castle.</p>
+      <div class="hero-art" aria-label="Pixel art hero and princess">
+        <div class="moon"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="castle"><i></i><i></i><i></i><div class="door"></div></div>
+        <div class="hero-sprite"><span class="hair"></span><span class="face"></span><span class="hoodie">W</span></div>
+        <div class="princess-sprite"><span class="hair"></span><span class="face"></span><span class="dress"></span></div>
+      </div>
+      <button class="primary" id="startBtn">START THE QUEST <span>▶</span></button>
+      <p class="tiny">ARROW KEYS / A-D TO MOVE · SPACE TO JUMP · E TO INTERACT</p>
+    </section>
+
+    <section class="game panel hidden" id="game">
+      <div class="world-heading">
+        <div><p class="eyebrow" id="worldEyebrow">WORLD 01</p><h2 id="worldTitle">THE LOST FOREST</h2></div>
+        <p class="world-sub" id="worldSub">Find the path through the trees.</p>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="480" aria-label="Platform adventure game"></canvas>
+        <div class="canvas-hint" id="canvasHint">← → MOVE · SPACE JUMP · E INTERACT</div>
+      </div>
+      <div class="game-bottom">
+        <div class="objective"><b>MISSION</b><span id="mission">Reach the glowing gate.</span></div>
+        <div class="controls">
+          <button class="control-btn" id="leftBtn">◀</button><button class="control-btn" id="jumpBtn">▲ JUMP</button><button class="control-btn" id="rightBtn">▶</button><button class="control-btn" id="interactBtn">E · TALK</button>
+        </div>
+      </div>
+      <div class="progress"><div id="progressFill"></div></div>
+    </section>
+
+    <section class="panel below hidden" id="below">
+      <div class="below-left"><span class="mini-icon">✦</span><span id="statusText">You found a star!</span></div>
+      <button class="quiet" id="pauseBtn">PAUSE</button>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-card panel">
+      <p class="eyebrow" id="modalEyebrow">A MESSAGE FOR YOU</p>
+      <h2 id="modalTitle">A little note</h2>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalOptions" class="options"></div>
+      <button class="primary" id="modalContinue">CONTINUE ♥</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="pauseModal">
+    <div class="modal-card panel">
+      <p class="eyebrow">QUEST PAUSED</p><h2>Take your time.</h2>
+      <p class="modal-body">Your progress is safe. This adventure isn't going anywhere.</p>
+      <button class="primary" id="resumeBtn">BACK TO THE QUEST</button>
+    </div>
+  </div>
+
+  <footer>MADE WITH LOVE · ANTHONY'S 26TH BIRTHDAY · <span>♥</span></footer>
+  <script src="game.js"></script>
+</body>
+</html>
